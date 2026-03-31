@@ -8,17 +8,16 @@ import db from "./backend/db.js"; // Ensure it matches backend/db.ts exports
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-async function startServer() {
-  const app = express();
-  const PORT = 3000;
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(cors());
-  app.use(express.json({ limit: '10mb' })); // Higher limit for Base64 images
+app.use(cors());
+app.use(express.json({ limit: '10mb' }));
 
-  // Health check
-  app.get("/api/health", (req, res) => {
-    res.json({ status: "ok", database: "tidb" });
-  });
+// Health check
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", database: "tidb" });
+});
 
   // --- CUSTOMERS ---
   app.get("/api/customers", async (req, res) => {
@@ -295,8 +294,9 @@ async function startServer() {
     }
   });
 
-  // Vite middleware for development
-  if (process.env.NODE_ENV !== "production") {
+  // Vite middleware for development (only if not on Vercel/Production)
+  if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -310,9 +310,10 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  });
-}
+  if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  }
 
-startServer();
+export default app;
