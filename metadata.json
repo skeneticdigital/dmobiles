@@ -1,0 +1,5 @@
+{
+  "name": "D mobiles",
+  "description": "Professional D mobiles Billing and Repair Management Software with Barcode System.",
+  "requestFramePermissions": ["camera"]
+}

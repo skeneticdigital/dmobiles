@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Admin user profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Mobile repair bill",
+      "type": "object",
+      "properties": {
+        "billId": { "type": "string" },
+        "barcodeId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "mobileBrand": { "type": "string" },
+        "mobileModel": { "type": "string" },
+        "faultDescription": { "type": "string" },
+        "repairCharge": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "pendingAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Partially Paid"] },
+        "repairStatus": { "type": "string", "enum": ["Received", "In Progress", "Completed", "Delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["billId", "customerName", "phoneNumber", "mobileBrand", "repairCharge", "paidAmount", "status", "repairStatus"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "price", "stock"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Daily product sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "date": { "type": "string", "format": "date" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "quantity", "totalPrice", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "Admin user profiles"
+    },
+    "/bills/{billId}": {
+      "schema": "Bill",
+      "description": "Repair bills"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Inventory products"
+    },
+    "/sales/{saleId}": {
+      "schema": "Sale",
+      "description": "Daily sales records"
+    }
+  }
+}
